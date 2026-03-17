@@ -1,22 +1,12 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import { LanguageProvider } from './context/LanguageContext'
-import Home from './pages/Home'
-import Chatbot from './pages/Chatbot'
-import Simulation from './pages/Simulation'
+import AppProviders from './app/AppProviders'
+import AppRoutes from './app/AppRoutes'
 
 function App() {
   return (
-    <LanguageProvider>
-      <Router>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/chatbot" element={<Chatbot />} />
-          <Route path="/simulation" element={<Simulation />} />
-        </Routes>
-      </Router>
-    </LanguageProvider>
+    <AppProviders>
+      <AppRoutes />
+    </AppProviders>
   )
 }
 
 export default App
-
